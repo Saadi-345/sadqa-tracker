@@ -1,6 +1,6 @@
 // 1) Create a Supabase project and paste its Project URL + anon/public key below.
-const SUPABASE_URL = "https://esneqfuxgnfzgtsuxztb.supabase.co;
-const SUPABASE_ANON_KEY = sb_publishable_T7au1kraVwJLKqB-o4tlQQ_yXNqv-fN;
+const SUPABASE_URL = "https://esneqfuxgnfzgtsuxztb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_T7au1kraVwJLKqB-o4tlQQ_yXNqv-fN";
 const RATE = 0.05;
 
 const $ = (id) => document.getElementById(id);
