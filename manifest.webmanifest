@@ -1,0 +1,16 @@
+{
+  "name": "Sadqa \u2014 Hisab Kitaab",
+  "short_name": "Sadqa",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#123b35",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

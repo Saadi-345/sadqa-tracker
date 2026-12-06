@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="A simple Sadqa tracker with automatic 5% calculation and cloud sync.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Sadqa — Hisab Kitaab</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">Sadqa</div><div class="brand-sub">Your giving, clearly tracked</div></div></div>
+      <button id="logoutBtn" class="text-button hidden">Sign out</button>
+    </header>
+
+    <section id="setupNotice" class="notice hidden">
+      <strong>Cloud setup needed</strong>
+      <p>Add your Supabase project URL and anon key in <code>app.js</code>, then publish this folder on an HTTPS host. Your entries will sync online after you sign in.</p>
+    </section>
+
+    <section id="authView" class="auth-card">
+      <div class="eyebrow">PRIVATE ACCOUNT</div>
+      <h1>Your Sadqa account</h1>
+      <p class="muted">Sign in to keep your record safely synced across your devices.</p>
+      <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+      <div class="auth-actions"><button id="signInBtn" class="primary">Sign in</button><button id="signUpBtn" class="secondary">Create account</button></div>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">YOUR OVERVIEW</div><h1>Sadqa Hisab</h1><p class="muted">Every new income automatically adds 5% to your Sadqa target.</p></div><div class="rate-pill">5% <span>fixed rate</span></div></div>
+      <div class="summary-grid">
+        <article class="metric income"><span>Total income</span><strong id="totalIncome">Rs 0</strong><small>All income entries</small></article>
+        <article class="metric allocated"><span>Sadqa target</span><strong id="totalAllocated">Rs 0</strong><small>5% of total income</small></article>
+        <article class="metric paid"><span>Sadqa given</span><strong id="totalPaid">Rs 0</strong><small>Total payments recorded</small></article>
+        <article class="metric remaining"><span>Remaining Sadqa</span><strong id="remaining">Rs 0</strong><small>Target minus given</small></article>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head"><div><span class="eyebrow">GIVING PROGRESS</span><h2 id="progressLabel">0% completed</h2></div><div class="progress-icon">♡</div></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <div class="progress-foot"><span id="paidLabel">Rs 0 given</span><span id="targetLabel">Rs 0 target</span></div>
+      </div>
+
+      <div class="entry-grid">
+        <form id="incomeForm" class="entry-card">
+          <div class="entry-heading"><div class="entry-icon plus">＋</div><div><h2>Add income</h2><p>5% is calculated instantly</p></div></div>
+          <label>Amount (PKR)<input id="incomeAmount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="e.g. 50000" required></label>
+          <label>Note <span class="optional">(optional)</span><input id="incomeNote" type="text" maxlength="100" placeholder="Salary, business, gift..."></label>
+          <button class="primary full" type="submit">Add income <span>＋</span></button>
+          <div id="incomePreview" class="preview">Sadqa added: <b>Rs 0</b></div>
+        </form>
+        <form id="sadqaForm" class="entry-card">
+          <div class="entry-heading"><div class="entry-icon heart">♡</div><div><h2>Record Sadqa</h2><p>Subtract what you have given</p></div></div>
+          <label>Amount (PKR)<input id="sadqaAmount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="e.g. 1000" required></label>
+          <label>Given to <span class="optional">(optional)</span><input id="sadqaNote" type="text" maxlength="100" placeholder="Person, cause, charity..."></label>
+          <button class="give-button full" type="submit">Record Sadqa <span>−</span></button>
+          <div class="preview">This amount will be subtracted from your remaining target.</div>
+        </form>
+      </div>
+
+      <section class="history-card">
+        <div class="history-head"><div><div class="eyebrow">YOUR RECORD</div><h2>Recent activity</h2></div><span id="entryCount" class="count-pill">0 entries</span></div>
+        <div id="historyList" class="history-list"><div class="empty-state">Your income and Sadqa entries will appear here.</div></div>
+      </section>
+      <p id="syncStatus" class="sync-status">● Connected</p>
+    </section>
+    <footer>Made for simple, clear giving <span>•</span> Sadqa rate: 5%</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
